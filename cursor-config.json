@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "oracle-school": {
+      "command": "docker",
+      "args": [
+        "exec",
+        "-i",
+        "oracle-mcp-server",
+        "python",
+        "src/server.py"
+      ]
+    }
+  }
+}
+

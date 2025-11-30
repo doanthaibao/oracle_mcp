@@ -1,0 +1,35 @@
+services:
+  oracle-mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: oracle-mcp-server
+    environment:
+      # Database connection - override these or use .env file
+      - ORACLE_USER=${ORACLE_USER}
+      - ORACLE_PASSWORD=${ORACLE_PASSWORD}
+      # Use host.docker.internal to connect to Oracle on host machine
+      # On Linux, you may need: network_mode: host (see below)
+      - ORACLE_HOST=host.docker.internal
+      - ORACLE_PORT=${ORACLE_PORT}
+      - ORACLE_SERVICE_NAME=${ORACLE_SERVICE_NAME}
+      # OR use connection string instead:
+      # - ORACLE_CONNECTION_STRING=${ORACLE_CONNECTION_STRING}
+    # If connecting to Oracle on host machine (Linux), uncomment:
+    # network_mode: host
+    # Note: If using network_mode: host, change ORACLE_HOST back to localhost
+    # Or if Oracle is in another container:
+    # networks:
+    #   - oracle-network
+    stdin_open: true
+    tty: true
+    # Mount .env file if preferred (alternative to environment variables)
+    # volumes:
+    #   - ./.env:/app/.env:ro
+    restart: unless-stopped
+
+# Uncomment if using Oracle in a separate container:
+# networks:
+#   oracle-network:
+#     external: true
+
